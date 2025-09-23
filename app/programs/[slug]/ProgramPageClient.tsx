@@ -5,8 +5,12 @@ import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent } from "@/components/ui/card"
 import { Checkbox } from "@/components/ui/checkbox"
+<<<<<<< HEAD
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
 import { Calendar, Clock, Phone, MessageCircle, ArrowLeft, ChevronLeft, ChevronRight, Lock, CheckCircle, User } from "lucide-react"
+=======
+import { Calendar, Clock, Phone, MessageCircle, ArrowLeft, ChevronLeft, ChevronRight, Lock } from "lucide-react"
+>>>>>>> 65889d3133c19ae29f14588960aa8f8b8bf2ffc4
 import Link from "next/link"
 import Image from "next/image"
 import { getProgramData } from "./getProgramData"
@@ -34,7 +38,10 @@ export default function ProgramPageClient({ params }: ProgramPageProps) {
     privacy: false,
     age: false,
   })
+<<<<<<< HEAD
   const [isPrivacyModalOpen, setIsPrivacyModalOpen] = useState(false)
+=======
+>>>>>>> 65889d3133c19ae29f14588960aa8f8b8bf2ffc4
 
   const [reservedTimes, setReservedTimes] = useState<string[]>([])
   const [isLoadingTimes, setIsLoadingTimes] = useState(false)
@@ -419,6 +426,7 @@ export default function ProgramPageClient({ params }: ProgramPageProps) {
             {/* User Profile Section - 로그인된 경우에만 표시 */}
             {isLoggedIn && (
               <div className="mb-8">
+<<<<<<< HEAD
                 <div className="flex items-center justify-between mb-6">
                   <h3 className="text-lg font-bold text-gray-900">예약자 정보 확인</h3>
                   <Badge className="bg-green-50 text-green-600 font-medium">
@@ -492,6 +500,10 @@ export default function ProgramPageClient({ params }: ProgramPageProps) {
                     </div>
                   </CardContent>
                 </Card>
+=======
+                <h3 className="text-lg font-bold text-gray-900 mb-4">예약자 정보</h3>
+                <UserProfile />
+>>>>>>> 65889d3133c19ae29f14588960aa8f8b8bf2ffc4
               </div>
             )}
 
@@ -714,6 +726,7 @@ export default function ProgramPageClient({ params }: ProgramPageProps) {
               </div>
             )}
 
+<<<<<<< HEAD
             {/* 약관 동의 - 항상 표시 */}
             <div className="mb-8">
               <h3 className="text-xl font-semibold text-gray-900 mb-6">약관 동의</h3>
@@ -954,10 +967,34 @@ export default function ProgramPageClient({ params }: ProgramPageProps) {
                   <div className="flex items-start space-x-3">
                     <Checkbox
                       id="not_kid"
+=======
+            {selectedTime && (
+              <div className="mb-8">
+                <h3 className="text-lg font-bold text-gray-900 mb-4">아래 내용에 동의해주세요.</h3>
+
+                <div className="space-y-3">
+                  <div className="flex items-start space-x-3">
+                    <Checkbox
+                      id="privacy"
+                      checked={agreements.privacy}
+                      onCheckedChange={(checked) => setAgreements((prev) => ({ ...prev, privacy: !!checked }))}
+                      className="mt-1"
+                    />
+                    <label htmlFor="privacy" className="text-sm cursor-pointer font-medium">
+                      <span className="text-rose-400 font-semibold">(필수)</span> 개인정보 수집 이용 동의
+                      <button className="ml-2 text-gray-500 underline">상세보기</button>
+                    </label>
+                  </div>
+
+                  <div className="flex items-start space-x-3">
+                    <Checkbox
+                      id="age"
+>>>>>>> 65889d3133c19ae29f14588960aa8f8b8bf2ffc4
                       checked={agreements.age}
                       onCheckedChange={(checked) => setAgreements((prev) => ({ ...prev, age: !!checked }))}
                       className="mt-1"
                     />
+<<<<<<< HEAD
                     <label htmlFor="not_kid" className="flex-1 cursor-pointer">
                       <span className="text-gray-900">
                         <span className="font-semibold text-rose-500">[필수]</span> 예약자가 만 14세 이상입니다.
@@ -1004,10 +1041,22 @@ export default function ProgramPageClient({ params }: ProgramPageProps) {
                   </div>
                 </div>
               </>
+=======
+                    <label htmlFor="age" className="text-sm cursor-pointer font-medium">
+                      <span className="text-rose-400 font-semibold">(필수)</span> 예약자가 만 14세 이상입니다.
+                      <div className="text-xs text-gray-500 mt-1">
+                        만 14세 미만 고객은 카톡문의나 전화로 문의해주세요.
+                      </div>
+                    </label>
+                  </div>
+                </div>
+              </div>
+>>>>>>> 65889d3133c19ae29f14588960aa8f8b8bf2ffc4
             )}
 
             {/* 예약 버튼 */}
             {isLoggedIn ? (
+<<<<<<< HEAD
               <div className="space-y-4">
                 {/* 예약 요약 정보 */}
                 <Card className="border border-rose-100 bg-gradient-to-r from-rose-50 to-pink-50">
@@ -1049,10 +1098,32 @@ export default function ProgramPageClient({ params }: ProgramPageProps) {
                       </div>
                       <div className="text-xs text-rose-600 mt-1">
                         결제는 내원 후 진행되며, 상담 후 시술 내용이 변경될 수 있습니다.
+=======
+              <Button
+                onClick={handleReservation}
+                className="w-full bg-rose-400 hover:bg-rose-500 text-white py-4 text-lg font-semibold"
+                disabled={
+                  selectedItems.length === 0 || !selectedDate || !selectedTime || !agreements.privacy || !agreements.age
+                }
+              >
+                <Calendar className="w-5 h-5 mr-2" />
+                시술 예약하기
+              </Button>
+            ) : (
+              <div className="space-y-4">
+                <Card className="border border-yellow-200 bg-yellow-50">
+                  <CardContent className="p-4">
+                    <div className="flex items-center space-x-3">
+                      <Lock className="w-8 h-8 text-yellow-600" />
+                      <div>
+                        <h3 className="font-bold text-gray-900">예약을 위해 로그인이 필요합니다</h3>
+                        <p className="text-sm text-gray-600">카카오톡 로그인으로 간편하게 예약하세요</p>
+>>>>>>> 65889d3133c19ae29f14588960aa8f8b8bf2ffc4
                       </div>
                     </div>
                   </CardContent>
                 </Card>
+<<<<<<< HEAD
 
                 {/* 예약 확정 버튼 */}
                 <Button
@@ -1083,6 +1154,8 @@ export default function ProgramPageClient({ params }: ProgramPageProps) {
                   </p>
                 </div>
                 
+=======
+>>>>>>> 65889d3133c19ae29f14588960aa8f8b8bf2ffc4
                 <KakaoLoginButton
                   onLoginSuccess={() => {
                     // 로그인 성공 후 처리
@@ -1100,6 +1173,7 @@ export default function ProgramPageClient({ params }: ProgramPageProps) {
               </div>
             )}
 
+<<<<<<< HEAD
             {/* Contact Info - 간소화된 버전 */}
             <div className="mt-8 text-center">
               <div className="inline-flex items-center space-x-6 text-sm text-gray-600">
@@ -1110,6 +1184,29 @@ export default function ProgramPageClient({ params }: ProgramPageProps) {
                 <div className="flex items-center space-x-2">
                   <MessageCircle className="w-4 h-4" />
                   <span>카카오톡 상담</span>
+=======
+            {/* Contact Info */}
+            <div className="mt-8 p-4 bg-rose-50 rounded-lg">
+              <h4 className="font-bold text-gray-900 mb-3">예약 문의</h4>
+              <div className="space-y-2 text-sm">
+                <div className="flex items-center space-x-3">
+                  <Phone className="w-4 h-4 text-rose-400" />
+                  <span className="font-medium">0507-1328-7579</span>
+                </div>
+                <div className="flex items-center space-x-3">
+                  <Clock className="w-4 h-4 text-rose-400" />
+                  <div className="font-medium">
+                    <p>월/목: 09:00-20:30 (휴게시간 13:00-14:00)</p>
+                    <p>화/수/금: 10:00-19:00 (휴게시간 13:00-14:00)</p>
+                    <p>토: 09:30-14:30</p>
+                    <p className="text-rose-500">일: 정기휴무</p>
+                    <p className="text-xs text-gray-500 mt-1">※ 시술예약은 30분전 마감</p>
+                  </div>
+                </div>
+                <div className="flex items-center space-x-3">
+                  <MessageCircle className="w-4 h-4 text-rose-400" />
+                  <span className="font-medium">카카오톡 상담 가능</span>
+>>>>>>> 65889d3133c19ae29f14588960aa8f8b8bf2ffc4
                 </div>
               </div>
             </div>

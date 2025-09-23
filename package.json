@@ -60,6 +60,10 @@
     "sonner": "^1.7.1",
     "tailwind-merge": "^2.5.5",
     "tailwindcss-animate": "^1.0.7",
+<<<<<<< HEAD
+=======
+    "vaul": "^0.9.6",
+>>>>>>> 65889d3133c19ae29f14588960aa8f8b8bf2ffc4
     "zod": "^3.24.1"
   },
   "devDependencies": {
